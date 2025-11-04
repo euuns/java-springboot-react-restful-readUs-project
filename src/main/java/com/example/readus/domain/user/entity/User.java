@@ -2,12 +2,12 @@ package com.example.readus.domain.user.entity;
 
 import java.time.LocalDateTime;
 
-import com.example.readus.domain.common.entity.TimeStamp;
-import com.example.readus.domain.user.enums.UserRole;
-
 import org.hibernate.annotations.Filter;
 import org.hibernate.annotations.FilterDef;
 import org.hibernate.annotations.SQLDelete;
+
+import com.example.readus.domain.common.entity.TimeStamp;
+import com.example.readus.domain.user.enums.UserRole;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,14 +31,13 @@ import lombok.NoArgsConstructor;
 @Filter(name = "deletedFilter", condition = "deleted_at IS NULL")
 public class User extends TimeStamp {
 
-	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	@Column(unique = true, nullable = false)
-	private String email;
 	@Column(unique = true, nullable = false)
 	private String username;
 	@Column(unique = true, nullable = false)
-	private String hp;
+	private String email;
 	private String password;
 	@Enumerated(EnumType.STRING)
 	private UserRole role;
@@ -46,11 +45,14 @@ public class User extends TimeStamp {
 	private LocalDateTime deletedAt;
 
 	@Builder
-	private User(String email) {
+	private User(String username, String email, String password) {
+		this.username = username;
 		this.email = email;
+		this.password = password;
 	}
-	public static User of(String email) {
-		return User.builder().email(email).build();
+
+	public static User of(String username, String password, String email) {
+		return User.builder().username(username).email(email).password(password).build();
 	}
 
 }
